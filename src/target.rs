@@ -196,7 +196,7 @@ fn stderr_color_support() -> ColorChoice {
 
     // If `CLICOLOR` is unset or set to a truthy value, and colors aren't forced, then terminal
     // support determines whether or not colors are used
-    if atty::is(atty::Stream::Stderr) {
+    if std::io::IsTerminal::is_terminal(&std::io::stderr()) {
         ColorChoice::Auto
     } else {
         ColorChoice::Never
